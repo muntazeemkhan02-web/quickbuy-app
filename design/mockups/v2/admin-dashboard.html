@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBuy Admin - Price Update</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+    <!-- Desktop/Tablet Sidebar (Hidden on Mobile) -->
+    <div class="hidden md:flex flex-col w-64 bg-white border-r h-screen fixed">
+        <div class="p-6 border-b flex items-center gap-2">
+            <div class="w-8 h-8 bg-green-500 rounded flex items-center justify-center text-white font-bold">QB</div>
+            <h1 class="text-xl font-bold text-green-600">QuickBuy Admin</h1>
+        </div>
+        <nav class="flex-1 p-4 space-y-2">
+            <button class="w-full text-left p-3 rounded-xl bg-green-50 text-green-700 font-bold">Price Updates</button>
+            <button class="w-full text-left p-3 rounded-xl text-gray-500 hover:bg-gray-50">Model Management</button>
+            <button class="w-full text-left p-3 rounded-xl text-gray-500 hover:bg-gray-50">Dealer Analytics</button>
+        </nav>
+        <div class="p-4 border-t">
+            <p class="text-xs text-gray-400">Version 1.0.4 • 2024</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="md:ml-64 p-4 md:p-8">
+        <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 class="text-2xl font-bold">Weekly Price Update</h1>
+                <p class="text-gray-500 text-sm">Update base buyback prices for Top 50 models</p>
+            </div>
+            <div class="flex gap-2">
+                <button class="bg-white border border-gray-200 px-4 py-2 rounded-xl font-semibold text-sm">Export CSV</button>
+                <button class="bg-green-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow-lg shadow-green-100">SAVE ALL UPDATES</button>
+            </div>
+        </header>
+
+        <!-- Filters -->
+        <div class="bg-white rounded-2xl p-4 border border-gray-100 shadow-sm mb-6 flex flex-wrap gap-4">
+            <div class="flex-1 min-w-[200px]">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Search Model</label>
+                <input type="text" placeholder="e.g. iPhone 15" class="w-full bg-gray-50 rounded-lg p-2 text-sm outline-none border border-transparent focus:border-green-500">
+            </div>
+            <div class="w-40">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Brand</label>
+                <select class="w-full bg-gray-50 rounded-lg p-2 text-sm outline-none border border-transparent focus:border-green-500">
+                    <option>All Brands</option>
+                    <option>Apple</option>
+                    <option>Samsung</option>
+                </select>
+            </div>
+            <div class="w-40">
+                <label class="block text-[10px] font-bold text-gray-400 uppercase mb-1">Status</label>
+                <select class="w-full bg-gray-50 rounded-lg p-2 text-sm outline-none border border-transparent focus:border-green-500">
+                    <option>All Models</option>
+                    <option>Price Drop</option>
+                    <option>Price Up</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Price Table -->
+        <div class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-gray-50 border-b">
+                    <tr>
+                        <th class="p-4 text-[10px] font-bold text-gray-400 uppercase">Model</th>
+                        <th class="p-4 text-[10px] font-bold text-gray-400 uppercase">Current Base</th>
+                        <th class="p-4 text-[10px] font-bold text-gray-400 uppercase">New Price (₹)</th>
+                        <th class="p-4 text-[10px] font-bold text-gray-400 uppercase text-center">Change</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                    <tr>
+                        <td class="p-4">
+                            <p class="font-bold text-sm">iPhone 14 (128GB)</p>
+                            <p class="text-[10px] text-gray-400">Apple • Updated 7 days ago</p>
+                        </td>
+                        <td class="p-4 text-sm font-medium">₹ 42,500</td>
+                        <td class="p-4">
+                            <input type="number" value="41800" class="w-32 bg-gray-50 border border-gray-100 rounded-lg p-2 text-sm font-bold text-green-600 outline-none focus:ring-1 focus:ring-green-500">
+                        </td>
+                        <td class="p-4 text-center">
+                            <span class="text-xs font-bold text-red-500">- ₹700</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="p-4">
+                            <p class="font-bold text-sm">Galaxy S23 Ultra</p>
+                            <p class="text-[10px] text-gray-400">Samsung • Updated 7 days ago</p>
+                        </td>
+                        <td class="p-4 text-sm font-medium">₹ 68,000</td>
+                        <td class="p-4">
+                            <input type="number" value="68000" class="w-32 bg-gray-50 border border-gray-100 rounded-lg p-2 text-sm font-bold outline-none focus:ring-1 focus:ring-green-500">
+                        </td>
+                        <td class="p-4 text-center">
+                            <span class="text-xs font-bold text-gray-400">--</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="p-4">
+                            <p class="font-bold text-sm">OnePlus 11R</p>
+                            <p class="text-[10px] text-gray-400">OnePlus • Updated 14 days ago</p>
+                        </td>
+                        <td class="p-4 text-sm font-medium">₹ 24,500</td>
+                        <td class="p-4">
+                            <input type="number" value="25200" class="w-32 bg-gray-50 border border-gray-100 rounded-lg p-2 text-sm font-bold text-green-600 outline-none focus:ring-1 focus:ring-green-500">
+                        </td>
+                        <td class="p-4 text-center">
+                            <span class="text-xs font-bold text-green-500">+ ₹700</span>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

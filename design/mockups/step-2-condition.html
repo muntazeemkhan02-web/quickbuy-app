@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBuy - Condition Check</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Top Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1.5 bg-gray-100 z-50">
+        <div class="h-full bg-green-500 transition-all duration-300" style="width: 75%;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b pt-3 pb-2 sticky top-1.5 z-40">
+        <div class="px-4 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <button class="text-gray-400 mr-2">←</button>
+                <h1 class="text-lg font-bold text-green-600">QuickBuy</h1>
+            </div>
+            <div class="text-[10px] font-bold bg-gray-100 px-2 py-1 rounded">iPHONE 14 (128GB)</div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto p-4 pb-24">
+        <div class="mb-6">
+            <h2 class="text-xl font-bold">Physical Condition</h2>
+            <p class="text-gray-500 text-sm">भौतिक स्थिति - Rapid check</p>
+        </div>
+
+        <div class="space-y-8">
+            <!-- Screen Condition -->
+            <div class="space-y-3">
+                <label class="font-bold text-sm flex justify-between">
+                    <span>Screen Condition / स्क्रीन</span>
+                    <span class="text-green-600">Select One</span>
+                </label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button class="border-2 border-green-500 bg-green-50 rounded-xl p-3 text-center text-[11px] font-bold text-green-700">Perfect / सही</button>
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Scratches / खरोंच</button>
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Cracked / टूटा</button>
+                </div>
+            </div>
+
+            <!-- Body Condition -->
+            <div class="space-y-3">
+                <label class="font-bold text-sm">Body Condition / बॉडी</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Like New / नया</button>
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Dents / डेंट</button>
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Broken / टूटा</button>
+                </div>
+            </div>
+
+            <!-- Battery Health -->
+            <div class="space-y-3">
+                <label class="font-bold text-sm">Battery Health / बैटरी</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Above 80%</button>
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">60% - 80%</button>
+                    <button class="border-2 border-gray-100 bg-white rounded-xl p-3 text-center text-[11px] font-bold">Below 60%</button>
+                </div>
+            </div>
+
+            <!-- Accessories -->
+            <div class="space-y-3">
+                <label class="font-bold text-sm">Accessories Present? / एक्सेसरीज</label>
+                <div class="flex gap-3">
+                    <button class="flex-1 border-2 border-gray-100 bg-white rounded-xl p-4 font-bold flex items-center justify-center gap-2">
+                        <span>✅</span> Yes
+                    </button>
+                    <button class="flex-1 border-2 border-gray-100 bg-white rounded-xl p-4 font-bold flex items-center justify-center gap-2">
+                        <span>❌</span> No
+                    </button>
+                </div>
+            </div>
+
+            <!-- Functional Issues -->
+            <div class="space-y-3">
+                <label class="font-bold text-sm">Functional Issues? / कोई समस्या?</label>
+                <div class="flex flex-wrap gap-2">
+                    <button class="border border-gray-200 bg-white rounded-lg px-3 py-2 text-xs font-semibold">Camera 📷</button>
+                    <button class="border border-gray-200 bg-white rounded-lg px-3 py-2 text-xs font-semibold">Speaker 🔊</button>
+                    <button class="border border-gray-200 bg-white rounded-lg px-3 py-2 text-xs font-semibold">Charging 🔌</button>
+                    <button class="border border-gray-200 bg-white rounded-lg px-3 py-2 text-xs font-semibold">FaceID/TouchID 👤</button>
+                    <button class="border border-green-500 bg-green-50 rounded-lg px-3 py-2 text-xs font-bold text-green-700">None / कोई नहीं</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step Indicator Footer -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 flex gap-3 max-w-md mx-auto">
+             <button class="flex-1 bg-green-500 text-white font-bold py-4 rounded-xl shadow-lg active:scale-95 transition">
+                CALCULATE PRICE / कीमत जानें →
+            </button>
+        </div>
+    </main>
+</body>
+</html>
